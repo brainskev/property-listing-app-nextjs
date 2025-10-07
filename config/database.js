@@ -22,3 +22,6 @@ const connectDB = async () => {
 };
 
 export default connectDB;
+
+console.log("MONGODB_URI:", process.env.MONGODB_URI);
+

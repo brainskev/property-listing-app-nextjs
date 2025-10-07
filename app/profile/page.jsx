@@ -7,17 +7,9 @@ import { getSessionUser } from '@/utils/getSessionUser';
 import Image from 'next/image';
 
 const ProfilePage = async () => {
-  await connectDB();
+await connectDB();
 
-  const sessionUser = await getSessionUser();
-
-  const { userId } = sessionUser;
-
-  if (!userId) {
-    throw new Error('User ID is required');
-  }
-
-  const propertiesDocs = await Property.find({ owner: userId }).lean();
+  const propertiesDocs = await Property.find().lean();
   const properties = propertiesDocs.map(convertToSerializeableObject);
 
   return (
@@ -29,21 +21,21 @@ const ProfilePage = async () => {
             <div className='md:w-1/4 mx-20 mt-10'>
               <div className='mb-4'>
                 <Image
-                  className='h-32 w-32 md:h-48 md:w-48 rounded-full mx-auto md:mx-0'
-                  src={sessionUser.user.image || profileDefault}
-                  width={200}
-                  height={200}
-                  alt='User'
+                  // className='h-32 w-32 md:h-48 md:w-48 rounded-full mx-auto md:mx-0'
+                  // src={sessionUser.user.image || profileDefault}
+                  // width={200}
+                  // height={200}
+                  // alt='User'
                 />
               </div>
 
               <h2 className='text-2xl mb-4'>
-                <span className='font-bold block'>Name: </span>{' '}
-                {sessionUser.user.name}
+                <span className='font-bold block'>Name: </span>
+                {/* {' '}{sessionUser.user.name} */}
               </h2>
               <h2 className='text-2xl'>
-                <span className='font-bold block'>Email: </span>{' '}
-                {sessionUser.user.email}
+                <span className='font-bold block'>Email: </span>
+                {/* {' '}{sessionUser.user.email} */}
               </h2>
             </div>
 
